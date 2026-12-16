@@ -1,0 +1,6 @@
+sea_group,intervals,median_duration_h,pct_dst_le_neg30,pct_dst_le_neg50,pct_dst_le_neg100,pct_dst_star_le_neg50,median_min_dst,median_lag_h,pct_starts_during_storm
+ICME-like,102,27.0,88.2,70.6,30.4,69.6,-71.5,11.5,23.5
+SIR-like,238,11.0,75.6,46.2,8.0,46.2,-47.0,12.0,14.3
+Shock-like,45,9.0,82.2,42.2,8.9,40.0,-38.0,14.0,24.4
+HSS-like,8,36.0,75.0,37.5,0.0,37.5,-40.5,8.5,25.0
+Unclassified,314,6.0,50.6,26.1,0.3,25.8,-30.0,11.0,12.1

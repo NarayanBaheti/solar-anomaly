@@ -1,0 +1,4 @@
+split,total_hours,point_flagged_h,point_flagged_pct,interval_flagged_h,interval_flagged_pct,pt_share_V_pct,iv_share_V_pct,iv_abs_V_pct,iv_hours_V,pt_share_log_Np_pct,iv_share_log_Np_pct,iv_abs_log_Np_pct,iv_hours_log_Np,pt_share_log_Tp_Texp_pct,iv_share_log_Tp_Texp_pct,iv_abs_log_Tp_Texp_pct,iv_hours_log_Tp_Texp,pt_share_log_B_pct,iv_share_log_B_pct,iv_abs_log_B_pct,iv_hours_log_B,pt_share_Bz_pct,iv_share_Bz_pct,iv_abs_Bz_pct,iv_hours_Bz,iv_hours_Tp_Texp_low
+fit,87648,3233,3.69,6208,7.08,17.6,29.5,2.09,1834,3.5,6.4,0.45,397,27.0,23.4,1.65,1450,1.8,5.5,0.39,340,50.0,35.2,2.5,2187,1099
+tune,26304,790,3.0,1318,5.01,5.9,9.0,0.45,119,7.0,11.2,0.56,148,27.8,27.1,1.36,357,2.2,6.1,0.31,81,57.1,46.5,2.33,613,270
+test,26304,2283,8.68,3694,14.04,25.6,27.8,3.91,1028,4.5,6.0,0.84,220,20.4,18.3,2.57,675,1.5,7.3,1.03,271,48.0,40.5,5.69,1496,514
