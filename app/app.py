@@ -427,6 +427,7 @@ def main() -> None:
                     "catalogue_match",
                     "V_max",
                     "Np_max",
+                    "Tp_max",
                     "B_max",
                     "Bz_min",
                     "min_dst",
