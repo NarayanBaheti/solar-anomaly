@@ -1,0 +1,136 @@
+# Configuration for Solar Wind Anomaly Detection Pipeline (PRD v1.0)
+project:
+  name: "solar-anomaly"
+  random_seed: 42
+
+periods:
+  start_utc: "2010-01-01T00:00:00Z"
+  end_utc: "2025-12-31T23:00:00Z"
+  fit_start: "2010-01-01T00:00:00Z"
+  fit_end: "2019-12-31T23:00:00Z"
+  tune_start: "2020-01-01T00:00:00Z"
+  tune_end: "2022-12-31T23:00:00Z"
+  test_start: "2023-01-01T00:00:00Z"
+  test_end: "2025-12-31T23:00:00Z"
+
+sources:
+  omni2:
+    base_url: "https://spdf.gsfc.nasa.gov/pub/data/omni/low_res_omni"
+    format_doc: "omni2.text"
+    file_template: "omni2_{year}.dat"
+    years: [2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
+    # 1-based word numbers verified against omni2.text
+    columns_1based:
+      year: 1
+      doy: 2
+      hour: 3
+      sc_imf: 5
+      sc_plasma: 6
+      n_imf: 7
+      n_plasma: 8
+      B: 9
+      Bz: 17
+      Tp: 23
+      Np: 24
+      V: 25
+      Pdyn_omni: 29
+      dst_omni: 41
+    fill_values:
+      sc_imf: 99
+      sc_plasma: 99
+      n_imf: 999
+      n_plasma: 999
+      B: 999.9
+      Bz: 999.9
+      Tp: 9999999.0
+      Np: 999.9
+      V: 9999.0
+      Pdyn_omni: 99.99
+      dst_omni: 99999
+
+  omni_hro:
+    base_url: "https://spdf.gsfc.nasa.gov/pub/data/omni/high_res_omni"
+    format_doc: "hroformat.txt"
+    file_template: "omni_min{year}.asc"
+    # Selected case study years (downloaded on demand or via --with-hro)
+    case_study_years: [2015, 2024]
+    case_study_windows:
+      - name: "2015-03-st-patricks-day"
+        split: "fit"
+        start: "2015-03-16T00:00:00Z"
+        end: "2015-03-19T23:59:00Z"
+      - name: "2024-05-gannon-storm"
+        split: "test"
+        start: "2024-05-09T00:00:00Z"
+        end: "2024-05-13T23:59:00Z"
+
+  kyoto_dst:
+    hapi_base: "https://wdc.kugi.kyoto-u.ac.jp/hapi"
+    dataset_id: "hour_dst"
+    fill_value: 99999
+
+  icme_list:
+    url: "https://izw1.caltech.edu/ACE/ASC/DATA/level3/icmetable2.htm"
+    filename: "icmetable2.htm"
+
+  supplementary_shocks:
+    cfa_wind_url: "https://lweb.cfa.harvard.edu/shocks/wi_data/"
+    cfa_ace_url: "https://lweb.cfa.harvard.edu/shocks/ac_master_data/"
+
+preprocessing:
+  max_interp_gap_hours: 2
+  bz_round_tolerance_nt: 0.15
+  low_count_imf_threshold: 3
+  low_count_plasma_threshold: 3
+  plausibility_limits:
+    V_min: 200.0
+    V_max: 2500.0
+    Np_max: 200.0
+    B_max: 100.0
+
+features:
+  rolling_short_hours: 6
+  rolling_baseline_hours: 648  # 27 days * 24 h
+  rolling_baseline_min_coverage: 0.70
+  bz_south_threshold_nt: -5.0
+  model_features_8:
+    - "V"
+    - "log_Np"
+    - "log_Tp_Texp"
+    - "log_B"
+    - "Bz"
+    - "std6_Bz"
+    - "log_Pdyn"
+    - "dV"
+  ablation_features_5:
+    - "V"
+    - "log_Np"
+    - "log_Tp"
+    - "log_B"
+    - "Bz"
+
+detection:
+  stat:
+    global_mad_z_threshold: 3.5
+    rolling_mad_z_threshold: 3.5
+    cusum_k: 0.5
+    cusum_h: 8.0
+    cusum_cap: 30.0
+  ml:
+    isolation_forest:
+      n_estimators: 300
+      max_samples: 1024
+    lof:
+      n_neighbors: 100
+    min_cov_det:
+      support_fraction: 0.85
+  intervals:
+    merge_gap_hours: 6
+    min_duration_hours: 3
+    short_event_percentile: 0.999
+    hysteresis_low_percentile: 0.90
+
+paths:
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  results_dir: "results"

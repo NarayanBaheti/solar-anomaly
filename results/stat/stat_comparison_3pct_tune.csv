@@ -1,0 +1,8 @@
+detector,fit_budget_pct,s_threshold,raw_threshold,tune_point_flagged_pct,tune_interval_flagged_pct,tune_intervals,tune_icme_hits,tune_icme_total,tune_icme_recall
+Global Robust Z,3.0,0.97,3.854,2.494,4.486,102,27,33,0.8182
+Rolling Robust Z,3.0,0.97,4.287,2.844,6.071,99,21,33,0.6364
+CUSUM (reset h=8),3.0,0.97,9.092,2.49,4.874,108,22,33,0.6667
+CUSUM (capped S<=30),3.0,0.97,30.0,40.956,42.149,212,29,33,0.8788
+CUSUM (capped S<=500),3.0,0.97,500.0,1.669,3.958,5,2,33,0.0606
+Standard Z (ref),3.0,0.97,3.197,2.635,4.581,108,26,33,0.7879
+Baseline |B|,3.0,0.97,11.7,2.832,5.524,81,22,33,0.6667

@@ -1,0 +1,53 @@
+{
+  "status": "provisional_pending_review",
+  "selection_rule": "At 5% interval-flagged hours on 2020-2022 (tune), prefer highest ICME recall; if within 2 events, choose simpler model.",
+  "best_per_ml_family_8f": {
+    "IsolationForest": "IF_8f_ms256",
+    "LOF": "LOF_8f_k50",
+    "MinCovDet": "MCD_8f_sf095"
+  },
+  "winner_5pct": {
+    "name": "Global Robust Z",
+    "group": "Statistical",
+    "complexity_rank": 2.0,
+    "s_high": 0.9632,
+    "s_low": 0.9,
+    "achieved_interval_pct": 5.011,
+    "icme_hits": 29,
+    "icme_total": 33,
+    "icme_recall": 0.8788,
+    "storm_recall_dst50": 0.8182,
+    "onset_offset_median_h": 5.32
+  },
+  "max_icme_hits_at_5pct": 29,
+  "near_best_within_2_events": [
+    {
+      "name": "Global Robust Z",
+      "complexity_rank": 2.0,
+      "icme_hits": 29,
+      "icme_recall": 0.8788,
+      "storm_recall": 0.8182
+    },
+    {
+      "name": "Standard Z (ref)",
+      "complexity_rank": 2.0,
+      "icme_hits": 29,
+      "icme_recall": 0.8788,
+      "storm_recall": 0.7273
+    },
+    {
+      "name": "MCD_5f_sf085",
+      "complexity_rank": 3.9,
+      "icme_hits": 28,
+      "icme_recall": 0.8485,
+      "storm_recall": 0.7879
+    },
+    {
+      "name": "Ens_GlobalZ_MCD",
+      "complexity_rank": 6.1,
+      "icme_hits": 27,
+      "icme_recall": 0.8182,
+      "storm_recall": 0.7879
+    }
+  ]
+}

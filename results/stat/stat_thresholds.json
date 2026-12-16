@@ -1,0 +1,71 @@
+{
+  "status": "provisional",
+  "note": "Provisional threshold on s_stat_mean_pct for initial statistical interval inspection only; final operating point will be frozen after Phase 3 ML and ensemble comparison on 2020-2022.",
+  "applied_score_column": "s_stat_mean_pct",
+  "score_definition": "Fit-period (2010-2019) empirical percentile of mean(s_global_rz, s_roll_rz, s_cusum)",
+  "selected_on_split": "tune (2020-2022)",
+  "fit_period": "2010-2019",
+  "provisional_s_threshold": 0.96,
+  "hysteresis_low_s_threshold": 0.9,
+  "merge_gap_hours": 6,
+  "min_duration_hours": 3,
+  "tune_stat_mean_metrics": {
+    "fit_budget_pct": 4.0,
+    "s_threshold": 0.96,
+    "tune_point_flagged_pct": 3.285,
+    "tune_interval_flagged_pct": 7.026,
+    "tune_intervals": 152.0,
+    "tune_icme_hits": 27.0,
+    "tune_icme_total": 33.0,
+    "tune_icme_recall": 0.8182,
+    "youden_j": 0.7479
+  },
+  "per_detector_raw_thresholds_at_provisional_s": {
+    "Global Robust Z": 3.6134,
+    "Rolling Robust Z": 4.0044,
+    "CUSUM (reset h=8)": 8.8583,
+    "CUSUM (capped S<=30)": 30.0,
+    "CUSUM (capped S<=500)": 500.0,
+    "Standard Z (ref)": 3.0149,
+    "Baseline |B|": 11.0
+  },
+  "fit_baseline_params": {
+    "variables": {
+      "V": {
+        "fit_mean": 417.4260495475449,
+        "fit_std": 92.59992844448155,
+        "fit_median": 396.0,
+        "fit_raw_mad": 55.0,
+        "fit_scaled_mad": 81.54299999999999
+      },
+      "log_Np": {
+        "fit_mean": 0.6899690191020048,
+        "fit_std": 0.2889641772945652,
+        "fit_median": 0.6812412373755872,
+        "fit_raw_mad": 0.18987954354131448,
+        "fit_scaled_mad": 0.2815154112543528
+      },
+      "log_Tp_Texp": {
+        "fit_mean": 0.053467502236771124,
+        "fit_std": 0.23730527259582618,
+        "fit_median": 0.0573154539996631,
+        "fit_raw_mad": 0.13597430923834267,
+        "fit_scaled_mad": 0.20159551087676683
+      },
+      "log_B": {
+        "fit_mean": 0.6904842675577908,
+        "fit_std": 0.18792046736290272,
+        "fit_median": 0.6812412373755872,
+        "fit_raw_mad": 0.1249387366082999,
+        "fit_scaled_mad": 0.18523417089546543
+      },
+      "Bz": {
+        "fit_mean": -0.046988529361410715,
+        "fit_std": 2.759291963052731,
+        "fit_median": -0.1,
+        "fit_raw_mad": 1.4000000000000001,
+        "fit_scaled_mad": 2.07564
+      }
+    }
+  }
+}

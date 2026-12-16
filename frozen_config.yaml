@@ -1,0 +1,133 @@
+# FROZEN MODEL & OPERATING CONFIGURATION (LOCKED BEFORE 2023-2025 EVALUATION)
+# Fitted strictly on 2010-01-01..2019-12-31; operating point selected on 2020-01-01..2022-12-31.
+# Locked test set (2023-01-01..2025-12-31) MUST NOT trigger any recalibration or reselection.
+
+frozen_metadata:
+  frozen_at_utc: "2026-12-16T05:05:00Z"
+  fit_period: "2010-01-01T00:00:00Z to 2019-12-31T23:00:00Z"
+  tune_period: "2020-01-01T00:00:00Z to 2022-12-31T23:00:00Z"
+  test_period: "2023-01-01T00:00:00Z to 2025-12-31T23:00:00Z"
+  random_seed: 42
+  selection_rule: "5% interval-flagged hours on 2020-2022; highest ICME recall, parsimony tie-break within 2 events"
+
+primary_model:
+  name: "Global Robust Z"
+  score_col: "s_global_rz"
+  raw_col: "raw_global_rz"
+  dom_col: "dom_global_rz"
+  stat_vars: ["V", "log_Np", "log_Tp_Texp", "log_B", "Bz"]
+  operating_point:
+    s_high: 0.9632
+    s_low: 0.90
+    raw_high_equivalent: 3.679091
+    raw_low_equivalent: 2.913237
+    short_exception_s: 0.999
+    merge_gap_hours: 6
+    min_duration_hours: 3
+    max_data_gap_hours: 3
+
+fitted_parameters_2010_2019:
+  stat_variables:
+    V:
+      fit_mean: 417.4260495475449
+      fit_std: 92.59992844448155
+      fit_median: 396.0
+      fit_raw_mad: 55.0
+      fit_scaled_mad: 81.543
+    log_Np:
+      fit_mean: 0.6899690191020048
+      fit_std: 0.2889641772945652
+      fit_median: 0.6812412373755872
+      fit_raw_mad: 0.18987954354131448
+      fit_scaled_mad: 0.2815154112543528
+    log_Tp_Texp:
+      fit_mean: 0.053467502236771124
+      fit_std: 0.23730527259582618
+      fit_median: 0.0573154539996631
+      fit_raw_mad: 0.13597430923834267
+      fit_scaled_mad: 0.20159551087676683
+    log_B:
+      fit_mean: 0.6904842675577908
+      fit_std: 0.18792046736290272
+      fit_median: 0.6812412373755872
+      fit_raw_mad: 0.1249387366082999
+      fit_scaled_mad: 0.18523417089546543
+    Bz:
+      fit_mean: -0.046988529361410715
+      fit_std: 2.759291963052731
+      fit_median: -0.1
+      fit_raw_mad: 1.4
+      fit_scaled_mad: 2.07564
+  cusum:
+    variables: ["V", "log_B", "Bz"]
+    k: 0.5
+    h: 8.0
+    cap: 30.0
+    reset_gap_hours: 3
+  ml_models:
+    features_8f: ["V", "log_Np", "log_Tp_Texp", "log_B", "Bz", "std6_Bz", "log_Pdyn", "dV"]
+    features_5f: ["V", "log_Np", "log_Tp", "log_B", "Bz"]
+    MCD_5f_sf085: {family: "MinCovDet", feature_set: "5f", support_fraction: 0.85, random_state: 42}
+    IF_8f_ms256: {family: "IsolationForest", feature_set: "8f", n_estimators: 300, max_samples: 256, random_state: 42}
+    LOF_8f_k50: {family: "LOF", feature_set: "8f", n_neighbors: 50, novelty: true}
+    MCD_8f_sf095: {family: "MinCovDet", feature_set: "8f", support_fraction: 0.95, random_state: 42}
+
+# Frozen thresholds from Phase 3 (5% tune interval hours on 2020-2022) for comparison ONLY
+comparison_detectors_frozen:
+  - name: "Baseline |B|"
+    s_col: "s_baseline_B"
+    s_high: 0.9761
+    s_low: 0.90
+  - name: "Standard Z (ref)"
+    s_col: "s_std_z"
+    s_high: 0.9639
+    s_low: 0.90
+  - name: "Rolling Robust Z"
+    s_col: "s_roll_rz"
+    s_high: 0.9785
+    s_low: 0.90
+  - name: "CUSUM (reset h=8)"
+    s_col: "s_cusum"
+    s_high: 0.9693
+    s_low: 0.90
+  - name: "MCD_5f_sf085"
+    s_col: "s_MCD_5f_sf085"
+    s_high: 0.9751
+    s_low: 0.90
+  - name: "IF_8f_ms256"
+    s_col: "s_IF_8f_ms256"
+    s_high: 0.9760
+    s_low: 0.90
+  - name: "LOF_8f_k50"
+    s_col: "s_LOF_8f_k50"
+    s_high: 0.9824
+    s_low: 0.90
+  - name: "MCD_8f_sf095"
+    s_col: "s_MCD_8f_sf095"
+    s_high: 0.9644
+    s_low: 0.90
+  - name: "Ens_PRD_5 (RollZ+CUSUM+IF+LOF+MCD)"
+    s_col: "s_Ens_PRD_5"
+    members: ["s_roll_rz", "s_cusum", "s_IF_8f_ms256", "s_LOF_8f_k50", "s_MCD_8f_sf095"]
+    s_high: 0.9746
+    s_low: 0.90
+  - name: "Ens_GlobalZ_ML4 (GlobalZ+IF+LOF+MCD)"
+    s_col: "s_Ens_GlobalZ_ML4"
+    members: ["s_global_rz", "s_IF_8f_ms256", "s_LOF_8f_k50", "s_MCD_8f_sf095"]
+    s_high: 0.9784
+    s_low: 0.90
+  - name: "Ens_ML3_only (IF+LOF+MCD)"
+    s_col: "s_Ens_ML3_only"
+    members: ["s_IF_8f_ms256", "s_LOF_8f_k50", "s_MCD_8f_sf095"]
+    s_high: 0.9807
+    s_low: 0.90
+  - name: "Ens_GlobalZ_MCD"
+    s_col: "s_Ens_GlobalZ_MCD"
+    members: ["s_global_rz", "s_MCD_8f_sf095"]
+    s_high: 0.9632
+    s_low: 0.90
+  - name: "Ens_GlobalZ_IF"
+    s_col: "s_Ens_GlobalZ_IF"
+    members: ["s_global_rz", "s_IF_8f_ms256"]
+    s_high: 0.9697
+    s_low: 0.90
