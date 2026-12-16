@@ -195,7 +195,7 @@ def build_solar_wind_figure(
             fig.add_trace(go.Scatter(x=t, y=win_scores["Bz"], name="Bz GSM (nT)", line=dict(color="#b91c1c", width=1.4)), row=row_idx, col=1)
             shapes.append(dict(type="line", xref=f"{_xref(row_idx)} domain", x0=0, x1=1, yref=_yref(row_idx), y0=0.0, y1=0.0, line=dict(color="#64748b", width=1, dash="dot")))
         elif key == "SCORES":
-            palette = ["#0f172a", "#0284c7", "#d97706", "#16a34a", "#9333ea", "#db2777", "#65a30d", "#0d9488", "#ea580c"]
+            palette = ["#ef4444", "#0284c7", "#d97706", "#16a34a", "#9333ea", "#db2777", "#65a30d", "#0d9488", "#ea580c"]
             for idx, det in enumerate(selected_detectors):
                 s_col = det["s_col"]
                 if s_col not in win_scores.columns:
@@ -230,7 +230,7 @@ def build_solar_wind_figure(
                         )
             fig.update_yaxes(range=[0.4, 1.03], row=row_idx, col=1)
         elif key == "Dst":
-            fig.add_trace(go.Scatter(x=t, y=win_scores["Dst"], name="Dst (nT)", line=dict(color="#1e293b", width=1.6)), row=row_idx, col=1)
+            fig.add_trace(go.Scatter(x=t, y=win_scores["Dst"], name="Dst (nT)", line=dict(color="#3b82f6", width=1.6)), row=row_idx, col=1)
             shapes.append(dict(type="line", xref=f"{_xref(row_idx)} domain", x0=0, x1=1, yref=_yref(row_idx), y0=-50.0, y1=-50.0, line=dict(color="#d97706", width=1, dash="dash")))
             shapes.append(dict(type="line", xref=f"{_xref(row_idx)} domain", x0=0, x1=1, yref=_yref(row_idx), y0=-100.0, y1=-100.0, line=dict(color="#dc2626", width=1, dash="dash")))
 
